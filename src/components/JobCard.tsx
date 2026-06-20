@@ -1,4 +1,5 @@
 import type { Job } from "../types/job";
+import { logos } from "../data/logos";
 
 interface JobCardProps {
   job: Job;
@@ -7,7 +8,7 @@ interface JobCardProps {
 
 function JobCard({ job, addFilter }: JobCardProps) {
   const tags = [job.role, job.level, ...job.languages, ...job.tools];
-
+  const logo = logos[job.company as keyof typeof logos];
   return (
     <article className={`relative bg-white rounded-md shadow-lg px-6 pt-8 pb-6 md:flex md:items-center md:justify-between md:px-8
         ${
@@ -16,7 +17,7 @@ function JobCard({ job, addFilter }: JobCardProps) {
             : ""
         }`}>
       <div className="md:flex md:items-center md:gap-6">
-        <img src={job.logo} alt={job.company} className="w-14 absolute -top-8 md:static md:w-20"/>
+        <img src={logo} alt={job.company} className="w-14 absolute -top-8 md:static md:w-20"/>
         <div>
           <div className="flex items-center gap-3">
             <span className="font-bold text-[#5CA5A5]">
